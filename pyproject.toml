@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agy-spawn"
+version = "0.1.0"
+description = "CLI helpers for Antigravity conversation spawning, messaging, and yielding"
+requires-python = ">=3.10"
+
+[project.scripts]
+agy-spawn = "agy_spawn.cli:cmd_spawn"
+agy-send = "agy_spawn.cli:cmd_send"
+agy-yield = "agy_spawn.cli:cmd_yield"
+
+[tool.setuptools.packages.find]
+where = ["src"]
