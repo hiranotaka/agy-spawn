@@ -16,10 +16,12 @@ description: >-
   agy-send <conversation-id|parent> "<message>"
   ```
 - Yield back to the parent conversation and archive self (archives only if no parent).
-  Call when the task is resolved or blocked. Do not call when waiting for the user's input or approval:
+  Call when the task is resolved or blocked by others:
   ```bash
   agy-yield ["<message>"]
   ```
+
+  When the user's input or approval is needed, ask the user in this conversation instead.
 
 When omitted, `prompt` / `message` is read from stdin.
 Only same-project conversations are supported; cross-project spawning and messaging are not supported.
