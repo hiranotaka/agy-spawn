@@ -15,7 +15,8 @@ description: >-
   ```bash
   agy-send <conversation-id> "<message>"
   ```
-- Yield back to the parent conversation and archive self (archives only if no parent):
+- Yield back to the parent conversation and archive self (archives only if no parent).
+  Call when the task is resolved or blocked. Do not call when waiting for the user's input or approval:
   ```bash
   agy-yield ["<message>"]
   ```
