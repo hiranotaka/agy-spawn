@@ -1,5 +1,5 @@
 ---
-name: agy
+name: agy-spawn
 description: >-
   Spawn child conversations, send messages to conversations, or yield back to
   the parent conversation with agy-spawn, agy-send, and agy-yield.
