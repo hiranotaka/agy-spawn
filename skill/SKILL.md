@@ -11,9 +11,9 @@ description: >-
   ```bash
   agy-spawn "<title>" "<prompt>" [--tag <tag>]... [--model <model>]
   ```
-- Send a message to a conversation (unarchives first):
+- Send a message to a conversation, unarchiving it if needed (use `parent` for the parent conversation):
   ```bash
-  agy-send <conversation-id> "<message>"
+  agy-send <conversation-id|parent> "<message>"
   ```
 - Yield back to the parent conversation and archive self (archives only if no parent).
   Call when the task is resolved or blocked. Do not call when waiting for the user's input or approval:

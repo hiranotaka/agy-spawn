@@ -36,6 +36,15 @@ def set_archived(conv_id: str, archived: bool) -> dict:
     )
 
 
+def get_parent_id(cid: str) -> str | None:
+    conv = rpc("GetConversation", {"conversationId": cid})
+    tags = conv["metadata"].get("tags", [])
+    return next(
+        (t.removeprefix(PARENT_PREFIX) for t in tags if t.startswith(PARENT_PREFIX)),
+        None,
+    )
+
+
 def send(conv_id: str, message: str) -> None:
     if not message:
         sys.exit("message must not be empty")
@@ -74,8 +83,13 @@ def cmd_send() -> None:
     p.add_argument("message", nargs="?")
     args = p.parse_args()
 
+    target = args.conversation_id
+    if target == "parent":
+        target = get_parent_id(self_id())
+        if not target:
+            sys.exit("no parent conversation")
     msg = args.message if args.message is not None else sys.stdin.read()
-    send(args.conversation_id, msg)
+    send(target, msg)
 
 
 def cmd_yield() -> None:
@@ -84,12 +98,7 @@ def cmd_yield() -> None:
     args = p.parse_args()
 
     cid = self_id()
-    conv = rpc("GetConversation", {"conversationId": cid})
-    tags = conv["metadata"].get("tags", [])
-    parent_id = next(
-        (t.removeprefix(PARENT_PREFIX) for t in tags if t.startswith(PARENT_PREFIX)),
-        None,
-    )
+    parent_id = get_parent_id(cid)
     if parent_id:
         msg = args.message if args.message is not None else sys.stdin.read()
         send(parent_id, msg)
