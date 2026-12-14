@@ -37,6 +37,8 @@ def set_archived(conv_id: str, archived: bool) -> dict:
 
 
 def send(conv_id: str, message: str) -> None:
+    if not message:
+        sys.exit("message must not be empty")
     set_archived(conv_id, False)
     subprocess.run(["agentapi", "send-message", conv_id, message], check=True)
 
