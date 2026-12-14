@@ -47,7 +47,6 @@ def cmd_spawn() -> None:
     p.add_argument("prompt", nargs="?")
     p.add_argument("--tag", action="append", default=[])
     p.add_argument("--model")
-    p.add_argument("--project", default=os.environ.get("ANTIGRAVITY_PROJECT_ID"))
     args = p.parse_args()
 
     payload: dict = {
@@ -56,8 +55,9 @@ def cmd_spawn() -> None:
     }
     if args.model:
         payload["model"] = args.model
-    if args.project:
-        payload["projectId"] = args.project
+    # Always inherit the caller's project; cross-project messaging is not supported.
+    if project := os.environ.get("ANTIGRAVITY_PROJECT_ID"):
+        payload["projectId"] = project
     prompt = args.prompt if args.prompt is not None else sys.stdin.read()
     if prompt:
         payload["prompt"] = [{"text": prompt}]

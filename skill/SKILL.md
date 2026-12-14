@@ -21,3 +21,4 @@ description: >-
   ```
 
 When omitted, `prompt` / `message` is read from stdin.
+Only same-project conversations are supported; cross-project spawning and messaging are not supported.
