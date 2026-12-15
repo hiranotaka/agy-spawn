@@ -7,7 +7,7 @@ description: >-
 
 # agy-spawn / agy-send / agy-yield
 
-- Spawn a child conversation (auto-adds `parent:<self-id>` tag, prints new ID):
+- Spawn a child conversation (prints new ID):
   ```bash
   agy-spawn "<title>" "<prompt>" [--tag <tag>]... [--model <model>]
   ```
